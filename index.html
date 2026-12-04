@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محل بيشو: 5% خصم دايم</title>
-<meta property="og:title" content="محل بيشو: 5% خصم دايم">
+<title>محل بيشو: 5% على فاتورتك</title>
+<meta property="og:title" content="محل بيشو: 5% على فاتورتك">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -37,18 +37,35 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
 .end{margin-top:18px;border-radius:20px;padding:20px;background:rgba(255,255,255,.08);color:#fbe9f0;border:1.5px dashed rgba(255,255,255,.35)}
 .end h2{font-size:24px;color:#fff;margin-bottom:6px}.end p{margin:0;white-space:pre-line}
 .end.all{background:var(--ok);border:0;color:#fff}
+.gate{margin-top:18px;background:var(--card);border-radius:20px;padding:20px}
+.gate h2{font-size:22px;margin-bottom:6px}.gate p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.gate input[type=tel]{width:100%;font:inherit;font-size:22px;letter-spacing:1px;text-align:center;direction:ltr;padding:12px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.gate input[type=tel]:focus{outline:none;border-color:var(--rose)}
+.gate label{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:15px;min-height:44px}.gate label input{width:22px;height:22px;accent-color:var(--rose)}
+.gate button{width:100%;min-height:54px;border:0;border-radius:14px;background:#25a35a;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.gate .err{color:#d64545;font-size:14px;min-height:20px;margin-top:6px}
+.locked .steps,.locked .end,.locked .reset{display:none}
+.me{margin-top:10px;font-size:14px;color:rgba(255,255,255,.75)}.me b{direction:ltr;display:inline-block}
 .reset{margin-top:14px;background:none;border:0;color:rgba(255,255,255,.6);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;cursor:pointer}
 </style>
 </head>
 <body>
-<main class="wrap">
+<main class="wrap locked" id="main">
 <section class="top">
 <div class="shop">محل بيشو</div>
-<div class="seal"><div><b>5%</b><span>خصم دايم</span></div></div>
-<h1>خطوات بسيطة وخصمك يبقى دايم</h1>
-<p>دوسي على كل خطوة، خلّصيها، وارجعي هنا. الخصم على كل مشترياتك بعد كده، ماعدا الموديلات المخفّضة.</p>
+<div class="seal"><div><b>5%</b><span>على فاتورتك</span></div></div>
+<h1>خطوات بسيطة وخدي خصم على فاتورتك</h1>
+<p>دوسي على كل خطوة، خلّصيها، ووريّ موظفة المبيعات قبل ما تدفعي. الخصم على الفاتورة دي، مرة واحدة، ماعدا الموديلات المخفّضة.</p>
 <div class="bar"><i id="bar"></i></div>
 <div class="count" id="count"></div>
+</section>
+<section class="gate" id="gate">
+<h2>اكتبي رقم موبايلك وافتحي العرض</h2>
+<p>هتتبعت رسالة لواتساب المحل برقمك، وبعدها الخطوات تفتحلك. سيّفي رقمنا عشان توصلك العروض والموديلات الجديدة.</p>
+<input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="14">
+<label><input type="checkbox" id="ok"> موافقة أستلم العروض والجديد على واتساب</label>
+<button type="button" id="open">افتحي العرض</button>
+<div class="err" id="err"></div>
 </section>
 <ol class="steps" id="steps">
 <li class="step off" data-id="group"><a href="#" target="_blank" rel="noopener" data-id="group">
@@ -80,18 +97,38 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
 <span class="tx"><b>اكتبي ريفيو على جوجل ماب</b><small class="st" data-sub="تقييم بالنجوم وكلمتين عن المحل">قريبًا</small></span>
 <span class="mark">✓</span></a></li>
 </ol>
-<section class="end" id="end"><h2 id="endT">وبعدين؟</h2><p id="endP">العلامة ✓ معناها إن المهمة «قيد التنفيذ». الخصم بيتفعّل لما توري موظفة المبيعات المتابعة والريفيو على موبايلك، وبعد كده بيتحسبلك لوحده على كل فاتورة برقم موبايلك.</p></section>
+<section class="end" id="end"><h2 id="endT">وبعدين؟</h2><p id="endP">العلامة ✓ معناها إن المهمة «قيد التنفيذ». الخصم بيتحسب لما توري موظفة المبيعات المتابعة والريفيو على موبايلك قبل ما تدفعي.</p></section>
+<div class="me" id="me"></div>
 <button class="reset" id="reset" type="button">ابدئي من الأول</button>
 </main>
 <script>
 {
+  const WA = "", MSG = "أهلًا محل بيشو 👋 رقمي {الرقم} وعايزة أفتح عرض خصم 5% على فاتورتي.";
   const STEPS = [{"id":"group","req":false},{"id":"fb","req":true},{"id":"tt","req":true},{"id":"ig","req":false},{"id":"tg","req":false},{"id":"fbr","req":true},{"id":"gm","req":true}], PENDING = "✓ قيد التنفيذ، أكّدي مع موظفة المبيعات";
-  const END = { t: "برافو، فاضل خطوة واحدة", p: "وريّ موظفة المبيعات المتابعة والريفيو على موبايلك، وهي هتفعّلك خصم 5% دايم على رقم موبايلك.", n: "العلامة ✓ معناها إن المهمة «قيد التنفيذ». الخصم بيتفعّل لما توري موظفة المبيعات المتابعة والريفيو على موبايلك، وبعد كده بيتحسبلك لوحده على كل فاتورة برقم موبايلك." };
-  const KEY = 'bisho-offer-v1';
-  let done = {};
-  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+  const END = { t: "برافو، فاضل خطوة واحدة", p: "قبل ما تدفعي، وريّ موظفة المبيعات المتابعة والريفيو على موبايلك، وقوليلها رقمك: {الرقم}. الخصم 5% بيتحسب على الفاتورة دي.", n: "العلامة ✓ معناها إن المهمة «قيد التنفيذ». الخصم بيتحسب لما توري موظفة المبيعات المتابعة والريفيو على موبايلك قبل ما تدفعي." };
+  const KEY = 'bisho-offer-v1', PKEY = 'bisho-offer-phone';
+  let done = {}, phone = '';
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; phone = localStorage.getItem(PKEY) || ''; } catch (e) { done = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); localStorage.setItem(PKEY, phone); } catch (e) {} };
   const html = s => { const d = document.createElement('div'); d.innerHTML = s; return d.textContent; };
+  const digits = s => String(s).replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\D/g, '');
+  const unlock = () => {
+    document.getElementById('main').classList.toggle('locked', !phone);
+    document.getElementById('gate').style.display = phone ? 'none' : '';
+    document.getElementById('me').innerHTML = phone ? 'رقمك: <b>' + phone + '</b> · <a href="#" id="chg" style="color:inherit">غيّريه</a>' : '';
+    const chg = document.getElementById('chg'); if (chg) chg.onclick = e => { e.preventDefault(); phone = ''; save(); unlock(); };
+  };
+  document.getElementById('open').addEventListener('click', () => {
+    const p = digits(document.getElementById('phone').value);
+    if (!/^01[0125]\d{8}$/.test(p)) { document.getElementById('err').textContent = 'اكتبي رقم موبايل صح (11 رقم يبدأ بـ 01)'; return; }
+    phone = p; save();
+    if (WA) {
+      const ok = document.getElementById('ok').checked;
+      const text = html(MSG).replaceAll('{الرقم}', p) + (ok ? '\n✅ ' + html("موافقة أستلم العروض والجديد على واتساب") : '');
+      location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+    }
+    unlock(); draw();
+  });
   const draw = () => {
     for (const li of document.querySelectorAll('.step')) {
       const ok = !!done[li.dataset.id], st = li.querySelector('.st');
@@ -104,7 +141,7 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
     document.getElementById('count').textContent = n === 0 ? 'لسه ما بدأتيش' : all ? 'خلّصتي كل خطوات الخصم' : 'خلّصتي ' + n + ' من ' + live.length + ' خطوات للخصم';
     document.getElementById('end').className = all ? 'end all' : 'end';
     document.getElementById('endT').textContent = all ? html(END.t) : 'وبعدين؟';
-    document.getElementById('endP').textContent = all ? html(END.p) : html(END.n);
+    document.getElementById('endP').textContent = (all ? html(END.p) : html(END.n)).replaceAll('{الرقم}', phone);
   };
   document.getElementById('steps').addEventListener('click', e => {
     const a = e.target.closest('a[data-id]');
@@ -113,7 +150,7 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
     done[a.dataset.id] = Date.now(); save(); setTimeout(draw, 300);
   });
   document.getElementById('reset').addEventListener('click', () => { done = {}; save(); draw(); });
-  draw();
+  unlock(); draw();
 }
 </script>
 </body>
