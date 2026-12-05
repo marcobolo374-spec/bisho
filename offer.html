@@ -25,6 +25,7 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
 .bar{position:relative;z-index:1;margin-top:18px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:9px;transition:width .4s ease}
 .count{position:relative;z-index:1;margin-top:6px;font-size:14px;color:var(--soft)}
+.top p,.top .bar,.top .count{margin-right:70px}
 .steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
 .step a{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 16px;border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid transparent}
 .step a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -44,13 +45,25 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
 .gate label{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:15px;min-height:44px}.gate label input{width:22px;height:22px;accent-color:var(--rose)}
 .gate button{width:100%;min-height:54px;border:0;border-radius:14px;background:#25a35a;color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 .gate .err{color:#d64545;font-size:14px;min-height:20px;margin-top:6px}
-.locked .steps,.locked .end,.locked .reset{display:none}
+.locked .steps,.locked .end,.locked .reset,.locked .code{display:none}
 .me{margin-top:10px;font-size:14px;color:rgba(255,255,255,.75)}.me b{direction:ltr;display:inline-block}
+.code,.ok{margin-top:18px;border-radius:20px;padding:20px;background:var(--card);text-align:center}
+.code h2{font-size:22px;margin-bottom:4px}.code p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.code input{width:200px;max-width:100%;font:inherit;font-size:34px;letter-spacing:12px;text-align:center;direction:ltr;padding:8px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.code input:focus{outline:none;border-color:var(--rose)}
+.code button{display:block;width:100%;margin-top:12px;min-height:54px;border:0;border-radius:14px;background:var(--rose);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.code .err{color:#d64545;font-size:15px;min-height:22px;margin-top:8px}
+.ok{background:var(--ok);color:#fff}
+.ok .tick{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;background:#fff;color:var(--ok);display:grid;place-items:center;font-size:52px;font-weight:700}
+.ok h2{font-size:28px;color:#fff}.ok .ph{direction:ltr;font-size:30px;font-weight:700;letter-spacing:2px;margin:6px 0}
+.ok .pct{display:inline-block;background:#fff;color:var(--ok);border-radius:30px;padding:4px 16px;font-weight:700;font-size:18px}
+.ok .clock{margin-top:10px;font-size:22px;font-weight:700;direction:ltr}.ok p{margin:8px 0 0;font-size:15px;opacity:.9}
+.confirmed .steps,.confirmed .end,.confirmed .code{display:none}
 .reset{margin-top:14px;background:none;border:0;color:rgba(255,255,255,.6);font:inherit;font-size:14px;text-decoration:underline;min-height:44px;cursor:pointer}
 </style>
 </head>
 <body>
-<main class="wrap" id="main">
+<main class="wrap locked" id="main">
 <section class="top">
 <div class="shop">محل بيشو</div>
 <div class="seal"><div><b>5%</b><span>عرض الأقارب</span></div></div>
@@ -59,14 +72,15 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
 <div class="bar"><i id="bar"></i></div>
 <div class="count" id="count"></div>
 </section>
-<!--<section class="gate" id="gate">
+<section class="gate" id="gate">
 <h2>اكتبي رقم موبايلك وافتحي العرض</h2>
-<p>هتتبعت رسالة لواتساب المحل برقمك، وبعدها الخطوات تفتحلك. سيّفي رقمنا عشان توصلك العروض والموديلات الجديدة.</p>
+<p>رقمك بيتسجل عندنا عشان العرض بيتحسب مرة واحدة لكل رقم، وعشان توصلك العروض والموديلات الجديدة.</p>
 <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="14">
-<label><input type="checkbox" id="ok"> موافقة أستلم العروض والجديد على واتساب</label>
+
 <button type="button" id="open">افتحي العرض</button>
 <div class="err" id="err"></div>
-</section>-->
+</section>
+<section class="ok" id="okbox" hidden><div class="tick">✓</div><h2>العرض اتأكد ✅</h2><div class="ph" id="okph"></div><div class="pct">خصم 5% على الفاتورة دي</div><div class="clock" id="clock"></div><p>ورّي الشاشة دي للكاشير، والكاشير يكتب رقمك.</p></section>
 <ol class="steps" id="steps">
 <li class="step" data-id="group"><a href="https://chat.whatsapp.com/F4kQ4rSqbyYDQhjBB6lMfT?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" data-id="group">
 <span class="ic" style="background:#25a35a"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg></span>
@@ -98,6 +112,9 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
 <span class="mark">✓</span></a></li>
 </ol>
 <section class="end" id="end"><h2 id="endT">وبعدين؟</h2><p id="endP">العلامة ✓ معناها إن المهمة «قيد التنفيذ». الخصم بيتحسب لما توري موظفة المبيعات المتابعة والريفيو على موبايلك قبل ما تدفعي.</p></section>
+<section class="code" id="code" hidden><h2>للموظفة: اكتبي كود العرض</h2><p>موظفة المبيعات بتشوف المتابعة والريفيو على موبايلك، وتكتب كود النهارده هنا.</p>
+<input type="tel" id="cin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="كود العرض">
+<button type="button" id="cbtn">تأكيد</button><div class="err" id="cerr" role="alert"></div></section>
 <div class="me" id="me"></div>
 <button class="reset" id="reset" type="button">ابدئي من الأول</button>
 </main>
@@ -112,7 +129,11 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); localStorage.setItem(PKEY, phone); } catch (e) {} };
   const html = s => { const d = document.createElement('div'); d.innerHTML = s; return d.textContent; };
   const digits = s => String(s).replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\D/g, '');
-  const ASK = false;
+  const ASK = true;
+  const CODE_ON = true, PRINTS = {"2026-12-04":"c01442e84ade7b8bc2fba133480639b14ed63072ee7fab946f17c2ad1a63f289","2026-12-05":"13f82ea3f7f7f9636e754f9141fc45df569eba7d10e0d116cadd3aa220f16765","2026-12-06":"401aada68b144af30660f5ffecc497a2bb168ac08592094d92ad0db500160bff","2026-12-07":"db5b013a6e8b734b744571ab5d1f363362af5a6397394c606f2eec6acc62c78e","2026-12-08":"72220cf9bb52b2bfc435cb4c6693dc2701c9731e6ac4bbcf52f8eac2b5349196","2026-12-09":"bc10cdab4d20351967510f61ecea737a1e3e83e5f017c5a83d002d60503dfe3c","2026-12-10":"753b29c966aa37eae486e3278fd22835af60e1a8b3d91af81c359029df165620","2026-12-11":"d3b656251677ef4a3d6021be3a956c4e2a60def1e01a1a7b495577bc62168632","2026-12-12":"d18b8cb374bd6423e2b8e1de04560c989515725d33a15dcce28d2483325c8491","2026-12-13":"f4b8eae5333eef8960db6f4209895353c18c7156089f07c65186e1285fe21afc","2026-12-14":"fdb6754c0bce062c81daa6597b89a349eea07c4a90abefc9cb4335bf5f92e455","2026-12-15":"b81cf8a086b2351fc6cef58600fee27dc3b19a8918852fd734ac4b974f479271","2026-12-16":"8e5ceb192a31a63fa58642157a7bba1080f24d6fe49347b32c6d1b5a27487dd0","2026-12-17":"cbcf26fd08977fbe36e6146ae949a3d271494bccf0aa92de2919b1db9ddf9254","2026-12-18":"f439d4e864eb0e6aef3891e5263139af4a814b4512200bf0af14fede73a69e12","2026-12-19":"eaa289d13f132050c6cde3a625c40487053c32beefc45173890053e734676afd","2026-12-20":"eac0effd13e96722de80a01aa022d8bd3606af9128bfdf1cc5797e3616eae5d6","2026-12-21":"cd31b42c5e36e189df49ac3cba99d7f0effa77c29289556394bc81b5dfa3c77a","2026-12-22":"c0f9eaeec2e17a553c584bce15e9ceee90fe787052ab5847e076cd84f7f4df11","2026-12-23":"7cfc307f82e975047a4610faa0c61026e2b56476f87e4fc45edd9e7bc56090dc","2026-12-24":"309207597b3f495a469d1d7930d61ffcada622043eb752732c39b0d96331974f","2026-12-25":"2215f1c934ba9bbd42cde8f3f264c308d2075f8e8944a86bca9da73202a76e61","2026-12-26":"860dce3adf8f91958fcf8158a47827253dd582e619600c1cea260fecd1302cd8","2026-12-27":"f8bee3b60f89f80589a4cb47e28ed36daacebba7a2dc8228570ef2e4c600126d","2026-12-28":"5a0283d980c4c1f020f5d082126a7569cecaa3d5f45605f5bd1884e8f85bf94d","2026-12-29":"efa5d9e4849de479bbfc1a7e662937916e974b0db2623b26e13501ef2e4c0438","2026-12-30":"56cfaaf24e7822916e66a0a957d3808d378e8b95cffa0ae81cceca44afa8ea7e","2026-12-31":"db8d7b315d2f7e828d1ffc7a7098496dd83b53b5540fec08c583d103e99c3845","2027-01-01":"ccd5341d76d1f2b38ea4aa3226f34611690501083194847433fd63ae2524d784","2027-01-02":"a0e2b0866e3e122a2ba5a6c13982ebea7fc06e3d3fabb1791e71f0f2f2ecd146","2027-01-03":"c72724701845a741a69c66ea199f25062116253a77650b94ed49b2d0a6524c99","2027-01-04":"f4cf3611c78e5a2bb3c329255f48987b7c5f83b5e0e0a08ded973f35f0c8160c","2027-01-05":"cb6bc0a221e48c82349d457fbc8eb52359e410933101d5db2df2978f75e9415d","2027-01-06":"338e5ad8d2f87d193c5867a21aff1e5843bd5e4e10a1c6277a2bb231dc7b1d1f","2027-01-07":"af296f8810a6b00c3bad6c0daf057ad932f9d1f3d6840f4d79954e607da10415","2027-01-08":"bab8061164c1f873733db75ea5a78a33c380c33cc14a64b2e16331d5cbfb8f02","2027-01-09":"925c52546ba3521521d6885a1085e71d81e2f23e8515f2520aa752228198c2f3","2027-01-10":"33123cf97c8c3516b6b78b400390ebae17737065648f497f1e1be2324eb79f77","2027-01-11":"5fe6c1eb692be360e2ee5a42b36aeb62e20b9adcf44893e3b51a6533a395be5e","2027-01-12":"c34176504611dcbafad480442e4410dcc6680754398d67773199a404dce5e53e","2027-01-13":"dad35b57b694634c9d68d886bd857162555617864ec0d1fec5396810743072d5","2027-01-14":"905e55b9d5ed6f2b2352f322d5dc3d0c3be2671e0c319bbb4a93672a4aa2d344","2027-01-15":"b755ef2557716b05fd61cc9f85c091588be0207b8689b0ba485f2afdb968ed42","2027-01-16":"930077975239f5f876b2deb8c87b95e05bd0a4e638faf23bd3eabf5fd9e48ceb","2027-01-17":"c79e66dd71514e6268a75c4464b556d95bc075ac76718bcac439e84d1bd35d2f","2027-01-18":"792f3a46873fdc2e7e464861fee5a219c9cf40e4f36141dd653fca385831df2c"}, SALT = "fc921ce7c5fd1824", OKKEY = 'bisho-offer-ok', TKEY = 'bisho-offer-tries';
+  const day = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  let conf = null; try { conf = JSON.parse(localStorage.getItem(OKKEY) || 'null'); } catch (e) {}
+  const okToday = () => !!(conf && conf.d === day());
   const unlock = () => {
     if (!ASK) return;
     document.getElementById('main').classList.toggle('locked', !phone);
@@ -125,7 +146,7 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
     if (!/^01[0125]\d{8}$/.test(p)) { document.getElementById('err').textContent = 'اكتبي رقم موبايل صح (11 رقم يبدأ بـ 01)'; return; }
     phone = p; save();
     if (WA) {
-      const ok = document.getElementById('ok').checked;
+      const ok = !!(document.getElementById('ok') || {}).checked;
       const text = html(MSG).replaceAll('{الرقم}', p) + (ok ? '\n✅ ' + html("موافقة أستلم العروض والجديد على واتساب") : '');
       location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
     }
@@ -144,7 +165,35 @@ h1,h2{font-family:"El Messiri",Tajawal,serif;line-height:1.15;text-wrap:balance;
     document.getElementById('end').className = all ? 'end all' : 'end';
     document.getElementById('endT').textContent = all ? html(END.t) : 'وبعدين؟';
     document.getElementById('endP').textContent = (all ? html(END.p) : html(END.n)).replaceAll('{الرقم}', phone);
+    const good = CODE_ON && okToday();
+    document.getElementById('main').classList.toggle('confirmed', good);
+    document.getElementById('okbox').hidden = !good;
+    document.getElementById('okph').textContent = conf && conf.p ? conf.p : '';
+    document.getElementById('code').hidden = !CODE_ON || good || !(all || live.length === 0);
   };
+  const tick = () => {
+    const f = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById('clock').textContent = f.format(new Date());
+  };
+  setInterval(tick, 1000); tick();
+  const hex = async s => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
+  if (CODE_ON) document.getElementById('cbtn').addEventListener('click', async () => {
+    const err = document.getElementById('cerr');
+    let tr = { n: 0, until: 0 }; try { tr = JSON.parse(localStorage.getItem(TKEY) || '') || tr; } catch (e) {}
+    if (tr.until > Date.now()) { err.textContent = 'محاولات كتير. استني ' + Math.ceil((tr.until - Date.now()) / 60000) + ' دقيقة'; return; }
+    const v = digits(document.getElementById('cin').value);
+    if (v.length !== 4) { err.textContent = 'الكود 4 أرقام'; return; }
+    if (!window.crypto || !crypto.subtle) { err.textContent = 'افتحي الصفحة من اللينك على الموبايل'; return; }
+    const d = day();
+    if (PRINTS[d] && await hex(SALT + '|' + d + '|' + v) === PRINTS[d]) {
+      conf = { d: d, at: Date.now(), p: phone }; localStorage.setItem(OKKEY, JSON.stringify(conf)); localStorage.removeItem(TKEY);
+      err.textContent = ''; draw(); window.scrollTo(0, 0);
+    } else {
+      tr.n = (tr.n || 0) + 1; if (tr.n >= 5) { tr = { n: 0, until: Date.now() + 10 * 60000 }; }
+      try { localStorage.setItem(TKEY, JSON.stringify(tr)); } catch (e) {}
+      err.textContent = PRINTS[d] ? 'الكود غلط' : 'الصفحة دي قديمة: اقفليها وافتحيها تاني';
+    }
+  });
   document.getElementById('steps').addEventListener('click', e => {
     const a = e.target.closest('a[data-id]');
     if (!a) return;
